@@ -22,7 +22,7 @@
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
   ul{list-style:none}
-  
+
   /* Typography */
   .hero-heading{background:linear-gradient(180deg,var(--accent) 0%, #ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .h2{font-size:clamp(3rem,10vw,120px);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.025em;text-align:center}
@@ -46,7 +46,8 @@
   /* --- HEADER --- */
   header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(12,12,12,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(218,6,24,0.2);transition:all .3s}
   .nav-container{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;max-width:1440px;margin:0 auto}
-  .logo{font-size:1.5rem;font-weight:900;letter-spacing:-.05em;color:var(--accent);text-transform:uppercase}
+  .logo{font-size:1.5rem;font-weight:900;letter-spacing:-.05em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+  .logo svg{width:38px;height:38px;flex-shrink:0}
   .nav-links{display:flex;gap:2rem}
   .nav-links a{font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;transition:color .2s;color:var(--white)}
   .nav-links a:hover{color:var(--accent)}
@@ -73,12 +74,6 @@
   #photo{display:block;margin:0 auto;width:100%;max-height:60vh;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
   .hero-bottom{position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:2rem 1.5rem;text-align:center}
   .hero-text{max-width:400px;font-size:1rem;font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.5;color:var(--white)}
-
-  /* --- MARQUEE --- */
-  .marquee{display:flex;flex-direction:column;gap:.75rem;overflow:hidden;padding:4rem 0;background:var(--black);border-top:1px solid rgba(218,6,24,0.2);border-bottom:1px solid rgba(218,6,24,0.2)}
-  .mrow{display:flex;justify-content:center}
-  .mtrack{display:flex;gap:1rem;width:max-content;will-change:transform}
-  .mtrack img{width:380px;height:240px;flex-shrink:0;border-radius:1rem;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid rgba(218,6,24,0.4)}
 
   /* --- ABOUT --- */
   .about-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;padding:6rem 1.5rem;background:var(--black)}
@@ -113,29 +108,51 @@
   .srow div{display:flex;flex-direction:column;gap:.5rem}
   .srow p{max-width:42rem;font-weight:400;line-height:1.6;opacity:.8;font-size:clamp(.95rem,1.5vw,1.15rem);color:var(--black)}
 
-  /* --- PROJECTS (FIXED LAYOUT) --- */
+  /* ============================================
+     --- PROJECTS: NEW PREMIUM DESIGN ---
+     White cards · black bg · red accent
+     ============================================ */
   .projects{position:relative;z-index:20;background:var(--black);border-radius:40px 40px 0 0;margin-top:-3rem;padding:6rem 1.5rem}
-  .cards{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:3rem}
-  .card{position:relative;border:2px solid rgba(218,6,24,0.3);background:var(--black);border-radius:30px;padding:1.5rem;transition:border-color .3s}
-  .card:hover{border-color:var(--accent)}
-  .chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
-  .chead>div{display:flex;align-items:center;gap:1.5rem}
-  .card .num{color:var(--accent)}
-  .label{font-size:.85rem;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--white);opacity:.7}
-  .ptitle{font-weight:700;text-transform:uppercase;font-size:1.5rem;color:var(--white)}
-  .cimgs{display:flex;gap:1rem}
-  .c1{display:flex;flex-direction:column;gap:1rem;width:40%}
-  .c2{position:relative;width:60%}
-  .cimgs img{width:100%;border-radius:20px;object-fit:cover;object-position:top;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,0.1)}
-  .c2 img{position:absolute;inset:0;height:100%}
-  .allp{max-width:64rem;margin:4rem auto 0;text-align:center}
+
+  /* Featured project cards */
+  .cards{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:3.5rem}
+  .card{position:relative;border-radius:28px;padding:0;overflow:hidden;background:var(--white);border:2px solid var(--white);cursor:pointer;transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 25px 60px rgba(218,6,24,.25)}
+
+  /* card head bar */
+  .chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 1.6rem;border-bottom:2px solid rgba(12,12,12,.08)}
+  .chead>div{display:flex;align-items:center;gap:1.2rem;min-width:0}
+  .card .num{color:var(--accent);font-size:clamp(1.6rem,3vw,2.4rem);min-width:1.2em}
+  .label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.2rem}
+  .ptitle{font-weight:800;text-transform:uppercase;font-size:clamp(1.1rem,2vw,1.6rem);color:var(--black);line-height:1.1}
+  .chead .live{padding:.65rem 1.5rem;font-size:.78rem;background:var(--black);border-color:var(--black);color:var(--white)}
+  .chead .live:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+
+  /* screenshots area */
+  .cimgs{display:flex;gap:1.2rem;padding:1.4rem 1.6rem 1.6rem}
+  .c1{display:flex;flex-direction:column;gap:1.2rem;width:36%}
+  .c2{position:relative;width:64%;border-radius:18px;overflow:hidden;background:#f3f3f3;border:1px solid rgba(12,12,12,.1)}
+  .cimgs img{width:100%;border-radius:18px;object-fit:cover;object-position:top;background:#f3f3f3;border:1px solid rgba(12,12,12,.1);transition:transform .6s ease}
+  .card:hover .cimgs img{transform:scale(1.03)}
+  .c2 img{position:absolute;inset:0;height:100%;border-radius:0;border:none}
+
+  /* "View full website" overlay button on hover */
+  .view-site{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:all .35s ease;background:var(--accent);color:var(--white);border-radius:9999px;padding:.85rem 2rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;box-shadow:0 10px 30px rgba(218,6,24,.5);z-index:3;white-space:nowrap}
+  .card:hover .view-site{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+
+  /* all projects section */
+  .allp{max-width:72rem;margin:4.5rem auto 0;text-align:center}
   .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2rem}
-  .pgrid{display:grid;gap:1rem;margin-top:2rem;text-align:left}
-  .pc{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;border:1px solid rgba(218,6,24,.3);border-radius:1.5rem;padding:1.5rem;transition:all .3s;background:rgba(218,6,24,0.02)}
-  .pc:hover{border-color:var(--accent);background:rgba(218,6,24,0.1);transform:translateY(-3px)}
-  .pc b{display:block;font-weight:600;text-transform:uppercase;color:var(--white);margin-bottom:0.25rem}
-  .pc small{font-size:.85rem;font-weight:300;color:var(--accent)}
-  .pc svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:var(--accent);stroke-width:2}
+  .pgrid{display:grid;gap:1.2rem;margin-top:2rem;text-align:left}
+  .pc{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:2px solid transparent;border-radius:1.5rem;padding:1.4rem 1.6rem;transition:all .3s;background:var(--white);cursor:pointer;position:relative;overflow:hidden}
+  .pc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .3s ease;z-index:0}
+  .pc:hover::before{width:6px}
+  .pc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(218,6,24,.2)}
+  .pc>div{position:relative;z-index:1;min-width:0}
+  .pc b{display:block;font-weight:800;text-transform:uppercase;color:var(--black);margin-bottom:.2rem;font-size:1rem;letter-spacing:.02em}
+  .pc small{font-size:.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .pc svg{width:22px;height:22px;flex-shrink:0;fill:none;stroke:var(--black);stroke-width:2.5;position:relative;z-index:1;transition:stroke .3s, transform .3s}
+  .pc:hover svg{stroke:var(--accent);transform:translate(3px,-3px)}
 
   /* --- PROCESS & PRICING & FAQ (BLACK BG) --- */
   .blk{padding:6rem 1.5rem;background:var(--black)}
@@ -144,7 +161,7 @@
   .proc p.n{font-size:3rem;font-weight:900;line-height:1;color:var(--accent)}
   .proc h3{margin:1rem 0 .5rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--white)}
   .proc p.t{font-size:.95rem;font-weight:300;line-height:1.6;color:var(--white);opacity:.7}
-  
+
   .plans{display:grid;gap:1.5rem;max-width:72rem;margin:0 auto}
   .plan{display:flex;flex-direction:column;border:2px solid rgba(218,6,24,.3);border-radius:30px;padding:2rem;background:rgba(218,6,24,0.02);transition:all .3s}
   .plan:hover{border-color:var(--accent);transform:translateY(-5px)}
@@ -158,7 +175,7 @@
   .plan li svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:3}
   .plan .pill{margin-top:auto}
   .note{max-width:48rem;margin:2rem auto 0;text-align:center;font-size:.9rem;font-weight:300;color:var(--white);opacity:.6}
-  
+
   .faq{max-width:48rem;margin:0 auto}
   details{border-bottom:1px solid rgba(218,6,24,.3);padding:1.5rem 0}
   summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none;font-weight:600;text-transform:uppercase;color:var(--accent);font-size:1.1rem}
@@ -169,7 +186,7 @@
 
   /* --- REVIEWS SLIDER --- */
   .reviews-sec {background: var(--white); color: var(--black); padding: 6rem 1.5rem; border-radius: 40px 40px 0 0; position: relative; z-index: 30; overflow: hidden;}
-  .slider-controls {display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; max-width: 72rem; margin-left: auto; margin-right: auto; justify-content: flex-end;}
+  .slider-controls {display: flex; justify-content: flex-end; gap: 1rem; margin-bottom: 2rem; max-width: 72rem; margin-left: auto; margin-right: auto;}
   .slider-btn {width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--black); background: transparent; color: var(--black); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s;}
   .slider-btn:hover {background: var(--black); color: var(--white);}
   .slider-btn svg {width: 24px; height: 24px; fill: currentColor;}
@@ -203,7 +220,8 @@
   /* --- FOOTER --- */
   footer{margin-top:6rem;border-top:1px solid rgba(218,6,24,.2);padding:4rem 1.5rem 2rem;background:var(--black)}
   .footer-grid{display:grid;gap:3rem;max-width:72rem;margin:0 auto 3rem;grid-template-columns:1fr;}
-  .f-brand h3{font-size:2rem;font-weight:900;color:var(--accent);margin-bottom:1rem;text-transform:uppercase}
+  .f-brand h3{font-size:2rem;font-weight:900;color:var(--accent);margin-bottom:1rem;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+  .f-brand h3 svg{width:36px;height:36px;flex-shrink:0}
   .f-brand p{color:var(--white);opacity:.7;font-weight:300;line-height:1.6;max-width:300px}
   .f-links h4, .f-contact h4 {color:var(--white);font-size:1.2rem;margin-bottom:1.5rem;text-transform:uppercase}
   .f-links ul{display:flex;flex-direction:column;gap:1rem}
@@ -212,6 +230,19 @@
   .f-contact p{display:flex;align-items:center;gap:.8rem;color:var(--white);opacity:.8;margin-bottom:1rem}
   .f-contact svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2}
   .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;text-align:center;font-size:.85rem;color:var(--white);opacity:.6;max-width:72rem;margin:0 auto}
+
+  /* --- PROJECT PREVIEW MODAL --- */
+  .pv-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+  .pv-overlay.open{display:flex}
+  .pv-box{width:100%;max-width:1150px;max-height:92vh;overflow:auto;background:var(--white);border:3px solid var(--accent);border-radius:26px;padding:1.6rem;position:relative;box-shadow:0 30px 80px rgba(218,6,24,.35)}
+  .pv-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:2px solid var(--black);background:var(--black);color:var(--white);font-size:1.5rem;cursor:pointer;line-height:1;z-index:2;transition:all .25s}
+  .pv-close:hover{background:var(--accent);border-color:var(--accent)}
+  .pv-title{font-size:1.6rem;font-weight:900;text-transform:uppercase;color:var(--black);margin-bottom:.2rem;padding-right:3.5rem;line-height:1.1}
+  .pv-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:1.2rem}
+  .pv-shot{width:100%;border-radius:16px;border:2px solid rgba(12,12,12,.12);background:#f3f3f3;min-height:220px;display:block}
+  .pv-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.4rem}
+  .pv-actions .pill.live{background:var(--accent);border-color:var(--accent);color:var(--white);padding:.85rem 2rem;font-size:.85rem}
+  .pv-actions .pill.live:hover{background:var(--black);border-color:var(--black)}
 
   /* --- RESPONSIVE --- */
   @media(min-width:640px){
@@ -250,6 +281,13 @@
     .nav-links{display:none}
     .nav-toggle{display:block}
   }
+  @media(max-width:640px){
+    .cimgs{flex-direction:column}
+    .c1,.c2{width:100%}
+    .c2{height:280px}
+    .chead{padding:1.2rem}
+    .cimgs{padding:1.2rem}
+  }
 </style>
 </head>
 <body>
@@ -257,7 +295,13 @@
 <!-- HEADER -->
 <header>
   <div class="nav-container">
-    <a href="#" class="logo" aria-label="Home">HUZAIFA</a>
+    <a href="#" class="logo" aria-label="Home">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18.5" stroke="#DA0618" stroke-width="2.5"/>
+        <path d="M13 11v18M27 11v18M13 20h14" stroke="#DA0618" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>HUZAIFA</span>
+    </a>
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#price">Pricing</a>
@@ -296,7 +340,6 @@
   </div>
 </section>
 
-
 <!-- ABOUT -->
 <section id="about">
   <div class="about-hero">
@@ -307,14 +350,12 @@
     <div class="about-inner">
       <h2 class="hero-heading h2" data-fade data-y="40">About me</h2>
       <p id="aboutText" class="about-text">With more than five years of experience in development, i focus on full-stack websites, e-commerce stores, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!</p>
-      
-      <!-- CV Button -->
       <div class="about-cta" data-fade data-y="20" data-delay="0.2">
         <a href="Black%20and%20White%20Simple%20Infographic%20Resume%20(2).pdf" download="Huzaifa_Resume.pdf" class="btn-neon">Download My CV</a>
       </div>
     </div>
   </div>
-  
+
   <div class="about-more">
     <div class="stats">
       <div data-fade data-delay="0"><p class="stat-n">5+</p><p class="stat-l">Years experience</p></div>
@@ -373,7 +414,7 @@
 <!-- CUSTOMER REVIEWS (SLIDER) -->
 <section class="reviews-sec">
   <h2 class="h2 dark" data-fade data-y="40">Reviews</h2>
-  
+
   <div class="slider-controls">
     <button class="slider-btn" id="prevReview" aria-label="Previous review">
       <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
@@ -384,7 +425,6 @@
   </div>
 
   <div class="slider-track" id="reviewTrack">
-    <!-- Review 1 -->
     <div class="rcard">
       <div class="stars">
         <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -400,7 +440,6 @@
       </div>
     </div>
 
-    <!-- Review 2 -->
     <div class="rcard">
       <div class="stars">
         <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -416,7 +455,6 @@
       </div>
     </div>
 
-    <!-- Review 3 -->
     <div class="rcard">
       <div class="stars">
         <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -432,7 +470,6 @@
       </div>
     </div>
 
-    <!-- Review 4 -->
     <div class="rcard">
       <div class="stars">
         <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -482,7 +519,13 @@
 <footer>
   <div class="footer-grid">
     <div class="f-brand">
-      <h3>HUZAIFA</h3>
+      <h3>
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18.5" stroke="#DA0618" stroke-width="2.5"/>
+          <path d="M13 11v18M27 11v18M13 20h14" stroke="#DA0618" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>HUZAIFA</span>
+      </h3>
       <p>Full-Stack Developer from Karachi. Crafting fast, user-focused websites and web apps that drive results.</p>
     </div>
     <div class="f-links">
@@ -510,9 +553,25 @@
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
+<!-- PROJECT PREVIEW MODAL -->
+<div class="pv-overlay" id="pvOverlay" role="dialog" aria-modal="true" aria-label="Project preview">
+  <div class="pv-box">
+    <button class="pv-close" id="pvClose" aria-label="Close preview">&times;</button>
+    <h3 class="pv-title" id="pvTitle"></h3>
+    <p class="pv-label" id="pvLabel"></p>
+    <img class="pv-shot" id="pvShot" alt="Full website preview">
+    <div class="pv-actions">
+      <a class="pill live" id="pvOpen" target="_blank" rel="noopener noreferrer">Open live website</a>
+    </div>
+  </div>
+</div>
+
 <script>
 const WA='923132667528';
 const projects=[
+['Al Baqir Group','https://albaqirgroup.com/','business','Trading'],
+['Easy Visa International','https://www.easyvisainternational.com/','business','Visa Services'],
+['Toy Stories','https://toystories.pk/','ecommerce','Kids Store'],
 ['Al Naboodah Construction','https://www.alnaboodahconstruction.com/','business','Construction'],
 ['Your Social Climbers','https://yoursocialclimbers.com/','business','Digital Agency'],
 ['Rocco Forte Hotels','https://www.roccofortehotels.com/','business','Hospitality'],
@@ -642,12 +701,6 @@ const check = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 $('#yr').textContent = new Date().getFullYear();
 $('#photo').addEventListener('error', function () { if (this.src !== FALLBACK) this.src = FALLBACK; });
 
-// marquee
-const gifs = [
-'https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif','https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif','https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif','https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif','https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif','https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif','https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif','https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif','https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif','https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif','https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif','https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif','https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif','https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif','https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif','https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif','https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif','https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif','https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif','https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif','https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif'];
-const fillRow = (el, list) => { const h = list.map(s => `<img src="${s}" alt="" loading="lazy">`).join(''); el.innerHTML = h + h + h; };
-fillRow($('#row1'), gifs.slice(0, 11)); fillRow($('#row2'), gifs.slice(11));
-
 // about
 const tl = list => list.map(([a, b, c]) => `<div class="tl"><div><b>${a}</b><small>${b}</small></div><em>${c}</em></div>`).join('');
 $('#exp').innerHTML = tl(experience); $('#edu').innerHTML = tl(education);
@@ -672,32 +725,49 @@ $('#plans').append(...plans.map(([n, p, pop, f], i) => fade(mk('div',
 // faq
 $('#faq').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-/* ---------- Projects: Fixed Grid ---------- */
-const featured = [projects[0], projects[4], projects[22]];
+/* ---------- Projects: Featured cards (NEW DESIGN) ---------- */
+const featured = [projects[0], projects[1], projects[2], projects[3], projects[7], projects[24]];
 const shot = (url, w, h, vw = 1280) => `https://image.thum.io/get/width/${w}/crop/${h}/viewportWidth/${vw}/${url}`;
+const fullShot = url => `https://image.thum.io/get/width/1200/fullpage/${url}`;
 const hideBroken = 'onerror="this.style.visibility=\'hidden\'"';
 const cards = $('#cards');
 featured.forEach(([name, url, , label], i) => {
-  const w = mk('div', `<article class="card">
-    <div class="chead"><div><span class="num">0${i + 1}</span><div style="display:block"><p class="label">${label}</p><h3 class="ptitle">${name}</h3></div></div>
-    <a class="pill live" href="${url}" target="_blank" rel="noopener noreferrer">Live Project</a></div>
-    <div class="cimgs"><div class="c1">
-      <img loading="lazy" ${hideBroken} alt="${name} home page" src="${shot(url, 700, 450)}" style="height:clamp(130px,16vw,230px)">
-      <img loading="lazy" ${hideBroken} alt="${name} mobile view" src="${shot(url, 600, 900, 420)}" style="height:clamp(160px,22vw,340px)"></div>
-      <div class="c2"><img loading="lazy" ${hideBroken} alt="${name} full page" src="${shot(url, 900, 1100)}"></div></div>
+  const w = mk('div', `<article class="card" data-url="${url}" data-name="${name}" data-label="${label}">
+    <div class="chead">
+      <div>
+        <span class="num">0${i + 1}</span>
+        <div style="display:block">
+          <p class="label">${label}</p>
+          <h3 class="ptitle">${name}</h3>
+        </div>
+      </div>
+      <a class="pill live" href="${url}" target="_blank" rel="noopener noreferrer">Live Project</a>
+    </div>
+    <div class="cimgs">
+      <div class="c1">
+        <img loading="lazy" ${hideBroken} alt="${name} home page" src="${shot(url, 700, 450)}" style="height:clamp(130px,16vw,230px)">
+        <img loading="lazy" ${hideBroken} alt="${name} mobile view" src="${shot(url, 600, 900, 420)}" style="height:clamp(160px,22vw,340px)">
+      </div>
+      <div class="c2">
+        <img loading="lazy" ${hideBroken} alt="${name} full page" src="${shot(url, 900, 1100)}">
+        <span class="view-site">View full website</span>
+      </div>
+    </div>
   </article>`, 'cwrap');
   cards.append(w);
 });
 
 // all projects list
-const labels = { ecommerce: 'E-Commerce', business: 'Business', technology: 'Technology' };
 let filter = 'all', shown = 9, open = false;
 const arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 function drawAll() {
   const vAll = $('#vAll'); vAll.textContent = open ? 'Hide projects' : `View all ${projects.length} projects`;
   $('#allBody').hidden = !open;
   const list = projects.filter(p => filter === 'all' || p[2] === filter);
-  $('#pgrid').innerHTML = list.slice(0, shown).map(([n, u, , l]) => `<a class="pc" href="${u}" target="_blank" rel="noopener noreferrer"><div><b>${n}</b><small>${l}</small></div>${arrow}</a>`).join('');
+  $('#pgrid').innerHTML = list.slice(0, shown).map(([n, u, , l]) =>
+    `<a class="pc" href="${u}" data-url="${u}" data-name="${n}" data-label="${l}" target="_blank" rel="noopener noreferrer">
+       <div><b>${n}</b><small>${l}</small></div>${arrow}
+     </a>`).join('');
   $('#more').hidden = shown >= list.length;
   [...$('#filters').children].forEach(b => { b.classList.toggle('on', b.dataset.f === filter); b.setAttribute('aria-pressed', b.dataset.f === filter); });
 }
@@ -706,6 +776,46 @@ $('#filters').addEventListener('click', e => { const b = e.target.closest('butto
 $('#vAll').addEventListener('click', () => { open = !open; drawAll(); });
 $('#more').addEventListener('click', () => { shown += 9; drawAll(); });
 drawAll();
+
+/* ---------- Project Preview Modal (shows COMPLETE website) ---------- */
+const pv = {
+  overlay: $('#pvOverlay'), title: $('#pvTitle'), label: $('#pvLabel'),
+  shotEl: $('#pvShot'), open: $('#pvOpen'), close: $('#pvClose')
+};
+function openPreview(name, url, label) {
+  pv.title.textContent = name;
+  pv.label.textContent = label || '';
+  pv.shotEl.style.visibility = 'hidden';
+  pv.shotEl.src = fullShot(url);
+  pv.shotEl.onload = () => { pv.shotEl.style.visibility = 'visible'; };
+  pv.shotEl.onerror = () => {
+    pv.shotEl.style.visibility = 'visible';
+    pv.shotEl.src = `https://image.thum.io/get/width/900/${url}`;
+  };
+  pv.open.href = url;
+  pv.overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePreview() {
+  pv.overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+pv.close.addEventListener('click', closePreview);
+pv.overlay.addEventListener('click', e => { if (e.target === pv.overlay) closePreview(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
+
+// Click on any project card -> open the preview modal (shows full website first)
+document.addEventListener('click', e => {
+  const card = e.target.closest('.pc, .card');
+  if (!card) return;
+  if (e.target.closest('.pill.live')) return;
+  const url = card.dataset.url;
+  const name = card.dataset.name || '';
+  const label = card.dataset.label || '';
+  if (!url) return;
+  e.preventDefault();
+  openPreview(name, url, label);
+});
 
 /* ---------- AnimatedText ---------- */
 const at = $('#aboutText'), full = at.textContent.trim();
@@ -723,17 +833,9 @@ function updText() {
   chars.forEach(([s, i]) => { const a = i / full.length, b = (i + 1) / full.length; s.style.opacity = (.2 + .8 * clamp((p - a) / (b - a))).toFixed(3); });
 }
 
-/* ---------- Marquee scroll ---------- */
-const mq = $('#marquee'), r1 = $('#row1'), r2 = $('#row2');
-function updMarquee() {
-  const top = mq.getBoundingClientRect().top + scrollY;
-  const o = (scrollY - top + innerHeight) * 0.3;
-  r1.style.transform = `translateX(${o - 200}px)`; r2.style.transform = `translateX(${-(o - 200)}px)`;
-}
-
 /* ---------- scroll loop ---------- */
 let tick = false;
-function onScroll() { tick = false; updMarquee(); updText(); }
+function onScroll() { tick = false; updText(); }
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
@@ -770,40 +872,26 @@ let currentIndex = 0;
 function updateSlider() {
   const cards = track.querySelectorAll('.rcard');
   if(cards.length === 0) return;
-  
   const isMobile = window.innerWidth < 768;
   const visibleCards = isMobile ? 1 : 2;
   const maxIndex = Math.max(0, cards.length - visibleCards);
-  
   if (currentIndex > maxIndex) currentIndex = maxIndex;
   if (currentIndex < 0) currentIndex = 0;
-  
   const cardWidth = cards[0].offsetWidth;
   const gap = 24;
   const moveAmount = (cardWidth + gap) * currentIndex;
-  
   track.style.transform = `translateX(-${moveAmount}px)`;
 }
-
 nextBtn.addEventListener('click', () => {
   const isMobile = window.innerWidth < 768;
   const visibleCards = isMobile ? 1 : 2;
   const cards = track.querySelectorAll('.rcard');
   const maxIndex = Math.max(0, cards.length - visibleCards);
-  
-  if (currentIndex < maxIndex) {
-    currentIndex++;
-    updateSlider();
-  }
+  if (currentIndex < maxIndex) { currentIndex++; updateSlider(); }
 });
-
 prevBtn.addEventListener('click', () => {
-  if (currentIndex > 0) {
-    currentIndex--;
-    updateSlider();
-  }
+  if (currentIndex > 0) { currentIndex--; updateSlider(); }
 });
-
 window.addEventListener('resize', updateSlider);
 setTimeout(updateSlider, 100);
 
